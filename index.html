@@ -179,13 +179,6 @@ h2{margin:0;font-weight:800;font-size:clamp(24px,3.4vw,32px);line-height:1.2;let
 .row button:hover{background:#22325a}
 .row button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (max-width:480px){.row button{flex:1 1 100%}}
-.opt{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;cursor:pointer}
-.opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.box{flex:none;width:22px;height:22px;margin-top:1px;border-radius:4px;border:2px solid var(--ink);background:#fff;color:transparent;display:flex;align-items:center;justify-content:center}
-.txt{display:flex;flex-direction:column;gap:2px;font-size:15px;font-weight:600;line-height:1.45}
-.txt small{font-size:13px;font-weight:500;color:rgba(20,33,61,.78)}
-.opt input:checked + .box{background:var(--ink);color:#fff}
-.opt input:focus-visible + .box{outline:3px solid #fff;outline-offset:2px}
 .privacy{margin:20px 0 0;font-size:13px;line-height:1.6;color:rgba(20,33,61,.8)}
 .msg{margin:16px 0 0;font-weight:600;font-size:15px}
 .msg:empty{display:none}
@@ -193,16 +186,15 @@ h2{margin:0;font-weight:800;font-size:clamp(24px,3.4vw,32px);line-height:1.2;let
 <section class="signup" id="anmalan" aria-labelledby="signup-title">
 <div class="inner">
 <h2 id="signup-title">Vill du veta när Travrek öppnar?</h2>
-<p class="intro">Lämna din e-postadress så hör vi av oss när det är dags. Vill du hjälpa till att forma Travrek kan du också testa innan lansering.</p>
+<p class="intro">Lämna din e-postadress så hör vi av oss när det är dags.</p>
 <form id="signup-form" action="" method="post" novalidate>
 <div class="row">
 <label for="email">E-postadress</label>
 <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="din@epost.se" required>
 <button type="submit">Meddela mig</button>
 </div>
-<label class="opt"><input type="checkbox" name="beta" value="ja"><span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Jag vill testa Travrek innan lansering<small>Vi hör av oss när det finns en version att prova.</small></span></label>
 <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
-<p class="privacy">Vi använder din e-postadress bara för att berätta när Travrek öppnar och, om du kryssat i det, för att bjuda in dig att testa. Du får ett mejl där du bekräftar anmälan, och du kan avregistrera dig när som helst. Personuppgiftsansvarig är IT entreprenörerna Sverige AB. Frågor om dina uppgifter: <a href="mailto:[E-POST FÖR PERSONUPPGIFTER]">[E-POST FÖR PERSONUPPGIFTER]</a>.</p>
+<p class="privacy">Vi använder din e-postadress bara för att berätta om Travrek inför och vid lanseringen. Du får ett mejl där du bekräftar anmälan, och du kan avregistrera dig när som helst. Personuppgiftsansvarig är IT entreprenörerna Sverige AB. Frågor om dina uppgifter: <a href="mailto:[E-POST FÖR PERSONUPPGIFTER]">[E-POST FÖR PERSONUPPGIFTER]</a>.</p>
 </form>
 </div>
 </section>
