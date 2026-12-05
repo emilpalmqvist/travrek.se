@@ -198,7 +198,7 @@ h2{margin:0;font-weight:800;font-size:clamp(24px,3.4vw,32px);line-height:1.2;let
 <input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="hidden" name="locale" value="en">
 <p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
-<p class="privacy">Vi använder din e-postadress bara för att berätta om Travrek inför och vid lanseringen. Du får ett mejl där du bekräftar anmälan, och du kan avregistrera dig när som helst. Personuppgiftsansvarig är IT entreprenörerna Sverige AB. Frågor om dina uppgifter: <a href="mailto:emil.palmqvist@it-e.se">emil.palmqvist@it-e.se</a>.</p>
+<p class="privacy">Vi använder din e-postadress bara för att berätta om Travrek inför och vid lanseringen. Du kan avregistrera dig när som helst via länken i varje mejl. Personuppgiftsansvarig är IT entreprenörerna Sverige AB. Frågor om dina uppgifter: <a href="mailto:emil.palmqvist@it-e.se">emil.palmqvist@it-e.se</a>.</p>
 </form>
 </div>
 </section>
@@ -242,7 +242,7 @@ if(f&&m){f.addEventListener('submit',e=>{
   // Brevo svarar utan CORS-huvuden, så svaret går inte att läsa. Anropet når ändå fram;
   // bara ett nätverksfel räknas som misslyckat.
   fetch(f.action,{method:'POST',mode:'no-cors',body:new FormData(f)})
-    .then(()=>{m.textContent='Tack! Kolla din inkorg och klicka på länken i mejlet för att bekräfta din anmälan.';f.reset();})
+    .then(()=>{m.textContent='Tack! Vi hör av oss när Travrek öppnar.';f.reset();})
     .catch(()=>{m.textContent='Det gick inte att spara anmälan just nu. Försök igen om en stund.';})
     .finally(()=>{btn.disabled=false;});
 });}
