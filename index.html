@@ -3,135 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Travrek – värdera travet själv</title>
-<meta name="description" content="Travrek är ett verktyg för travspelare: värdera varje häst själv, jämför med spelprocenten och se över tid hur bra dina bedömningar är.">
+<title>Travrek – värdera bättre, spela smartare</title>
+<meta name="description" content="Travrek: sätt dina egna odds på varje häst, se var spelvärdet finns och tävla mot andra spelare. Kommer snart.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213D'/%3E%3Ctext x='14' y='46' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='40' fill='%23fff'%3Et%3C/text%3E%3Ccircle cx='46' cy='42' r='6' fill='%23FCA311'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Fugaz+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-:root{--ink:#14213D;--accent:#FCA311;--bg:#F4F6F9;--surface:#fff;--border:#E8EBF0;--muted:rgba(20,33,61,.72);--on-ink:rgba(255,255,255,.82)}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif}
+/* Samma uttryck som startsidan i appen (landing-page): foto med mörkblå ton, Montserrat,
+   orange accent. Skillnaden: en teaser utan inloggning, med skärmbilder i stället för funktion. */
+:root{--ink:#14213D;--accent:#FCA311;--bg:#F4F6F9;--surface:#fff;--border:#E8EBF0;--weak:rgba(20,33,61,.72)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--surface);color:var(--ink);font:400 16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-.display{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:-.03em}
-.num{font-variant-numeric:tabular-nums}
-.hero{background:var(--ink);color:#fff;padding-bottom:clamp(140px,22vw,260px)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-.logo{font-family:Montserrat,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em;text-decoration:none;color:#fff}
-.logo span,.dot{color:var(--accent)}
-.status{font-size:14px;color:var(--on-ink)}
-h1{margin:clamp(40px,8vw,88px) 0 0;font-size:clamp(44px,9.4vw,108px);line-height:.98;max-width:12ch}
-h1 .them{color:rgba(255,255,255,.55)}
-.lead{margin:28px 0 0;max-width:36em;font-size:clamp(18px,2vw,21px);color:var(--on-ink)}
-.shots{position:relative;margin-top:calc(-1 * clamp(110px,19vw,230px))}
-.shot{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 24px 60px rgba(20,33,61,.22);background:#fff}
-.phone{position:absolute;right:-8px;bottom:-56px;width:23%;min-width:150px;max-width:250px;border-radius:22px;border:6px solid var(--ink);box-shadow:0 20px 50px rgba(20,33,61,.3)}
-.cap{margin:16px 0 0;font-size:15px;color:var(--muted);max-width:60%}
-section{padding:clamp(72px,10vw,120px) 0 0}
-h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;max-width:20ch}
-.intro{margin:16px 0 0;max-width:38em;color:var(--muted)}
-.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px 32px;counter-reset:s}
-.steps li{border-top:3px solid var(--ink);padding-top:18px;counter-increment:s}
-.steps li::before{content:counter(s);display:block;font:800 15px Montserrat,sans-serif;color:var(--muted);margin-bottom:6px}
-.steps h3{margin:0;font:800 21px/1.2 Montserrat,sans-serif;letter-spacing:-.01em}
-.steps p{margin:8px 0 0;font-size:16px;color:var(--muted)}
-.split{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
-@media (min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-.facts{margin:24px 0 0;padding:0;list-style:none}
-.facts li{padding:12px 0;border-top:1px solid var(--border)}
-.facts strong{font-weight:600}
-.tech{margin-top:clamp(72px,10vw,120px);background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:clamp(56px,8vw,96px) 0}
-.tech section{padding:0}
-dl{margin:40px 0 0;display:grid;grid-template-columns:minmax(0,1fr)}
-dl div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0;border-top:1px solid var(--border)}
-@media (min-width:760px){dl div{grid-template-columns:220px minmax(0,1fr);gap:24px}}
-dt{font-weight:700}
-dd{margin:0;color:var(--muted);max-width:62ch}
-footer{background:var(--ink);color:var(--on-ink);padding:56px 0 40px;margin-top:0}
-footer p{margin:0 0 10px;max-width:52ch}
-footer .who{color:#fff;font-size:19px}
-footer .small{font-size:14px;margin-top:28px;color:rgba(255,255,255,.6)}
-footer a{color:#fff;text-underline-offset:3px}
-footer a:hover{color:var(--accent)}
-@media (max-width:640px){.phone{display:none}.cap{max-width:none}}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.inner{max-width:1100px;margin:0 auto;padding:0 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+
+<style>
+.nav{position:relative;z-index:3;background:var(--ink);height:60px;display:flex;align-items:center;padding:0 24px}
+.logo{font:800 24px/1 Montserrat,sans-serif;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.logo span{color:var(--accent)}
+.hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;min-height:calc(92vh - 60px);display:flex;align-items:center;padding:72px 24px 64px}
+.hero-image{position:absolute;inset:0;background:url(hast.jpg) center 35%/cover;animation:kb 20s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.04)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,33,61,.72),rgba(20,33,61,.9))}
+.hero-glow{position:absolute;top:-30%;left:5%;width:600px;height:500px;background:radial-gradient(ellipse,rgba(252,163,17,.08),transparent 55%)}
+.hero-content{position:relative;z-index:2;max-width:600px;margin:0 auto 0 10%}
+@media (max-width:700px){.hero-content{margin:0}}
+.status{display:flex;align-items:center;gap:12px;margin:0 0 22px;font-size:14px;font-weight:600;color:rgba(255,255,255,.75)}
+.status::before{content:"";width:32px;height:2px;border-radius:2px;background:var(--accent)}
+h1{margin:0;font-weight:800;font-size:clamp(44px,9vw,72px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.lead{margin:22px 0 32px;font-size:clamp(15px,2vw,17px);line-height:1.7;color:rgba(255,255,255,.72);max-width:48ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}
+.btn-primary{background:var(--accent);color:var(--ink)}
+.btn-primary:hover{background:#fdb33f;transform:translateY(-2px)}
+</style>
+<nav class="nav" aria-label="Travrek"><a class="logo" href="/" aria-label="Travrek, till startsidan">travrek<span>.</span></a></nav>
 <header class="hero">
-<div class="wrap">
-<div class="top">
-<a class="logo" href="/" aria-label="Travrek">travrek<span>.</span></a>
-<span class="status">Under utveckling</span>
-</div>
-<h1 class="display">Du säger <span class="num dot">8&nbsp;%</span>.<br><span class="them">Spelarna säger <span class="num">3&nbsp;%</span>.</span></h1>
-<p class="lead">Travrek är ett verktyg för travspelare. Du värderar varje häst i omgången själv, ser var du skiljer dig från spelprocenten och följer över tid hur bra dina bedömningar är.</p>
+<div class="hero-image" aria-hidden="true"></div>
+<div class="hero-overlay" aria-hidden="true"></div>
+<div class="hero-glow" aria-hidden="true"></div>
+<div class="hero-content">
+<p class="status">Kommer snart</p>
+<h1>Värdera bättre.<br>Spela smartare.</h1>
+<p class="lead">Analysera lopp, sätt dina egna odds och se var spelvärdet finns. Tävla mot andra på topplistan och bevisa att du ser vad marknaden missar.</p>
+<a class="btn btn-primary" href="#sa-fungerar-det">Se hur det fungerar</a>
 </div>
 </header>
 
-<main>
-<div class="wrap">
-<div class="shots">
-<img class="shot" src="rek.jpg" width="1600" height="1055" alt="En rek i Travrek: varje häst i loppet med spelprocent, din egen värdering i procent och skillnaden mellan dem.">
-<img class="phone" src="mobil.jpg" width="780" height="1376" alt="Samma rek på mobilen, där värderingen justeras med plus och minus.">
-</div>
-<p class="cap">En rek: din värdering av varje häst bredvid spelarnas. Skillnaden visar var du ser spelvärde.</p>
-
-<section aria-labelledby="loop">
-<h2 id="loop" class="display">Från underlag till lärdom</h2>
-<p class="intro">Travrek följer hela vägen från förberedelsen till resultatet, varje omgång.</p>
+<style>
+.how{background:var(--surface);padding:clamp(56px,8vw,96px) 0;border-bottom:1px solid var(--border);text-align:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px;font-weight:700;color:#9a5c00}
+.kicker::before{content:"";width:24px;height:2px;border-radius:2px;background:var(--accent)}
+h2{margin:0;font-weight:800;font-size:clamp(24px,3.4vw,32px);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.steps{list-style:none;margin:clamp(40px,5vw,56px) auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:960px}
+@media (max-width:700px){.steps{grid-template-columns:minmax(0,1fr);gap:40px;max-width:380px}}
+.step-nr{width:28px;height:28px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--ink);font-size:12px;font-weight:800;box-shadow:0 2px 8px rgba(252,163,17,.35)}
+.step-icon{font-size:24px;color:rgba(20,33,61,.2);margin-bottom:14px}
+.steps h3{margin:0 0 8px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.steps p{margin:0;font-size:15px;line-height:1.6;color:var(--weak)}
+.steps em{font-style:normal;font-weight:600;color:#9a5c00}
+</style>
+<section class="how" id="sa-fungerar-det" aria-labelledby="how-title">
+<div class="inner">
+<p class="kicker">Så fungerar det</p>
+<h2 id="how-title">Tre steg till bättre travspel</h2>
 <ol class="steps">
-<li><h3>Underlag</h3><p>Statistik över startspår, kuskar och tränare, och varje hästs form och senaste starter.</p></li>
-<li><h3>Värdera</h3><p>Sätt din egen vinstchans på varje häst, med spelprocenten som utgångspunkt.</p></li>
-<li><h3>Spela eller tävla</h3><p>Bygg en kupong med rader och kostnad, eller tävla mot andra spelare om bäst värderingar.</p></li>
-<li><h3>Lär dig</h3><p>Efter loppen syns hur dina värderingar stod sig mot spelarnas, lopp för lopp och över tid.</p></li>
+<li><div class="step-nr" aria-hidden="true">1</div><div class="step-icon"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div><h3>Värdera</h3><p>Skapa en rek och sätt dina egna odds på alla hästar i omgången. Hur troligt tror <em>du</em> att varje häst vinner?</p></li>
+<li><div class="step-nr" aria-hidden="true">2</div><div class="step-icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div><h3>Spela eller tävla</h3><p>Använd din rek som underlag för spel hos ATG, eller tävla mot andra i Fantasy utan insats och klättra på topplistan.</p></li>
+<li><div class="step-nr" aria-hidden="true">3</div><div class="step-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div><h3>Lär dig</h3><p>Se hur du värderade vinnaren i varje lopp. Efter tre rekar får du personliga insikter som visar var du är bäst och var du kan bli bättre.</p></li>
 </ol>
+</div>
 </section>
 
-<section aria-labelledby="analys">
+<style>
+.peek{background:var(--bg);padding:clamp(64px,9vw,112px) 0}
+.peek-head{max-width:640px;margin:0 auto;text-align:center}
+.peek-head p{margin:14px 0 0;color:var(--weak)}
+.stage{position:relative;margin:clamp(40px,5vw,56px) auto 0;max-width:1000px;padding-right:clamp(0px,9vw,110px)}
+.shot{display:block;width:100%;height:auto;border-radius:14px;background:#fff;box-shadow:0 24px 60px rgba(20,33,61,.18);border:1px solid var(--border)}
+.phone{position:absolute;right:0;bottom:-40px;width:clamp(150px,22%,230px);height:auto;border-radius:24px;border:6px solid var(--ink);box-shadow:0 24px 50px rgba(20,33,61,.3);background:#fff}
+.shot-m{display:none}
+@media (max-width:640px){.stage{padding-right:0}.phone,.stage .shot{display:none}.shot-m{display:block;width:min(300px,82%);height:auto;margin:0 auto;border-radius:24px;border:6px solid var(--ink);box-shadow:0 24px 50px rgba(20,33,61,.25)}}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center;margin-top:clamp(88px,11vw,140px)}
+@media (min-width:880px){.split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}}
+.split h3{margin:0;font-size:clamp(22px,2.8vw,28px);font-weight:800;line-height:1.2;letter-spacing:-.02em}
+.split > div > p{margin:14px 0 0;color:var(--weak)}
+.list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.list i{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(252,163,17,.18);color:#9a5c00;font-size:11px}
+</style>
+<section class="peek" aria-labelledby="peek-title">
+<div class="inner">
+<div class="peek-head">
+<p class="kicker">En första titt</p>
+<h2 id="peek-title">Din värdering bredvid spelarnas</h2>
+<p>I en rek ser du varje häst i omgången med spelprocenten och din egen värdering sida vid sida. Skillnaden visar var du ser spelvärde.</p>
+</div>
+<div class="stage">
+<img class="shot" src="rek.jpg" width="1600" height="1055" alt="En rek i Travrek: varje häst i loppet med spelprocent, din värdering i procent och skillnaden mellan dem.">
+<img class="phone" src="mobil.jpg" width="780" height="1376" alt="Samma rek på mobilen, där värderingen justeras med plus och minus.">
+<img class="shot-m" src="mobil.jpg" width="780" height="1376" alt="En rek i Travrek på mobilen: varje häst med din värdering, plus och minus, och spelprocenten.">
+</div>
 <div class="split">
 <div>
-<h2 id="analys" class="display">Se var du och spelarna tycker olika</h2>
-<p class="intro">Analysen sammanfattar din rek och jämför den med spelarnas.</p>
-<ul class="facts">
-<li><strong>Vinstchanser</strong> för din kupong, enligt dina värderingar och enligt spelarnas.</li>
-<li><strong>Mest spelvärda</strong> hästar, där din värdering ligger högst över spelprocenten.</li>
-<li><strong>Systemoptimering</strong> som bygger rader inom din budget.</li>
+<h3>Se var du och spelarna tycker olika</h3>
+<p>Analysen sammanfattar din rek och jämför den med spelarnas.</p>
+<ul class="list">
+<li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Vinstchanser för din kupong, enligt dina värderingar och enligt spelarnas</span></li>
+<li><i class="fa-solid fa-check" aria-hidden="true"></i><span>De mest spelvärda hästarna, där du tror mer än spelarna</span></li>
+<li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Systemoptimering som bygger rader inom din budget</span></li>
 </ul>
 </div>
-<img class="shot" src="analys.jpg" width="1600" height="982" loading="lazy" alt="Analysen i en rek: vinstchanser för 8, 7 och 6 rätt jämfört med spelarnas, högst värderade hästar och mest spelvärda hästar.">
+<img class="shot" src="analys.jpg" width="1600" height="982" loading="lazy" alt="Analysen i en rek: vinstchanser för 8, 7 och 6 rätt jämfört med spelarnas, högst värderade och mest spelvärda hästar.">
+</div>
 </div>
 </section>
-</div>
 
-<div class="tech">
-<div class="wrap">
-<section aria-labelledby="teknik">
-<h2 id="teknik" class="display">Så är den byggd</h2>
-<p class="intro">Jag utvecklar och driver Travrek, från databas till drift.</p>
-<dl>
-<div><dt>Backend</dt><dd>Java 21 och Spring Boot 3.5. En modulär monolit med fem moduler, vars gränser kontrolleras av arkitekturtester (ArchUnit). Sammanslagen från mikrotjänster 2026, och en migrering till Quarkus är planerad.</dd></div>
-<div><dt>Frontend</dt><dd>Angular 19, byggd för mobilen först.</dd></div>
-<div><dt>Data</dt><dd>PostgreSQL 17 med två databaser, en för rekarna och en för travstatistiken, med materialiserade vyer. En egen inläsning hämtar data från ATG och Svensk Travsport.</dd></div>
-<div><dt>Inloggning och betalning</dt><dd>Firebase Authentication och prenumerationer via Stripe.</dd></div>
-<div><dt>Drift</dt><dd>Egen server hos Hetzner Cloud (ARM64) med Docker Compose, nginx och Let's Encrypt. Hemligheter finns bara på servern, och tokens och lösenord maskeras i loggarna.</dd></div>
-<div><dt>CI/CD</dt><dd>GitHub Actions bygger, testar och publicerar images för amd64 och arm64. Varje deploy kontrolleras med hälsokontroller och rullas tillbaka automatiskt om något inte svarar som det ska.</dd></div>
-<div><dt>Tester</dt><dd>Över 450 automatiska tester, bland annat API-tester som bara pratar HTTP med appen (Testcontainers och WireMock). De är skyddsnätet inför bytet till Quarkus.</dd></div>
-<div><dt>Arbetssätt</dt><dd>Issues och små pull requests. Utvecklingen sker tillsammans med AI-agenter (Claude Code), och varje ändring granskas innan den går in.</dd></div>
-</dl>
+<style>
+.comp{background:var(--surface);padding:clamp(64px,10vw,104px) 0}
+.comp .inner{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;align-items:center;max-width:1000px}
+@media (min-width:760px){.comp .inner{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:72px}}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px}
+.place{display:flex;flex-direction:column;align-items:center;gap:12px}
+.crown{color:var(--accent);font-size:24px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.avatar{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-weight:700;font-size:20px}
+.first .avatar{width:72px;height:72px;font-size:24px;background:var(--accent);color:var(--ink)}
+.bar{width:70px;border-radius:8px 8px 0 0;background:var(--bg);border:1px solid var(--border);border-bottom:0}
+.first .bar{width:80px;height:120px;background:linear-gradient(180deg,rgba(252,163,17,.16),var(--bg));border-color:rgba(252,163,17,.35)}
+.second .bar{height:90px}.third .bar{height:60px}
+.fantasy{display:inline-flex;align-items:baseline;padding:.1em .45em;border-radius:4px;background:var(--ink);color:var(--accent);font:400 .9em/1 'Fugaz One',sans-serif;white-space:nowrap}
+.fantasy sup{font:600 .5em Montserrat,sans-serif;margin-left:.1em}
+.comp h2{text-align:left}
+.comp p{margin:16px 0 0;color:var(--weak);max-width:46ch}
+</style>
+<section class="comp" aria-labelledby="comp-title">
+<div class="inner">
+<div class="podium" aria-hidden="true">
+<div class="place second"><div class="avatar">2</div><div class="bar"></div></div>
+<div class="place first"><div class="crown"><i class="fa-solid fa-crown"></i></div><div class="avatar">1</div><div class="bar"></div></div>
+<div class="place third"><div class="avatar">3</div><div class="bar"></div></div>
+</div>
+<div>
+<h2 id="comp-title">Tävla i <span class="fantasy">FANTASY<sup>™</sup></span> trav</h2>
+<p>Vem har egentligen bäst koll på traven? Skapa rekar, följ topplistan och se hur du står dig mot andra spelare. Inga insatser, bara ära och berömmelse.</p>
+<ul class="list">
+<li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Poäng baseras på dina värderingar</span></li>
+<li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Klättra på topplistorna</span></li>
+<li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Helt gratis att delta</span></li>
+</ul>
+</div>
+</div>
 </section>
-</div>
-</div>
-</main>
 
+<style>
+footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 24px 24px;font-size:14px}
+.foot{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.foot-top{display:flex;flex-direction:column;align-items:center;gap:8px}
+@media (min-width:768px){.foot-top{flex-direction:row;gap:16px}}
+.tagline{font-size:13px;font-weight:500;color:rgba(255,255,255,.45)}
+.divider{height:1px;background:rgba(255,255,255,.08)}
+.credit{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px}
+.credit a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:rgba(255,255,255,.6)}
+.credit a:hover{color:#fff}
+.credit img{width:32px;height:32px;border-radius:50%;object-fit:contain}
+.foot-bottom{text-align:center;font-size:13px}
+.foot-bottom p{margin:0 0 6px}
+.foot-bottom a{color:rgba(255,255,255,.75)}
+</style>
 <footer>
-<div class="wrap">
-<p class="who">Travrek utvecklas av Emil Palmqvist, backendutvecklare.</p>
-<p class="small">Travrek är under utveckling och ännu inte öppet för allmänheten. Spel kan vara beroendeframkallande. Behöver du stöd finns <a href="https://www.stodlinjen.se">Stödlinjen</a>.</p>
+<div class="foot">
+<div class="foot-top"><a class="logo" href="/" aria-label="Travrek, till startsidan">travrek<span>.</span></a><span class="tagline">Hjälp på traven</span></div>
+<div class="divider"></div>
+<div class="credit"><span>Foton:</span><a href="https://bildfirman.se/"><img src="bildfirman.png" width="32" height="32" alt=""><span>Petter Bild, Bildfirman</span></a></div>
+<div class="divider"></div>
+<div class="foot-bottom">
+<p>&copy; <span id="year">2026</span> Travrek AB. Alla rättigheter förbehållna.</p>
+<p>Spel kan vara beroendeframkallande. Behöver du stöd finns <a href="https://www.stodlinjen.se">Stödlinjen</a>.</p>
+</div>
 </div>
 </footer>
+<script>{const y=document.getElementById('year');if(y)y.textContent=String(new Date().getFullYear());}</script>
 </body>
 </html>
