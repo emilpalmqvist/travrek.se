@@ -42,6 +42,9 @@ h1{margin:0;font-weight:800;font-size:clamp(44px,9vw,72px);line-height:1;letter-
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}
 .btn-primary{background:var(--accent);color:var(--ink)}
 .btn-primary:hover{background:#fdb33f;transform:translateY(-2px)}
+.btn-ghost{color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.06)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
 </style>
 <nav class="nav" aria-label="Travrek"><a class="logo" href="/" aria-label="Travrek, till startsidan">travrek<span>.</span></a></nav>
 <header class="hero">
@@ -52,7 +55,7 @@ h1{margin:0;font-weight:800;font-size:clamp(44px,9vw,72px);line-height:1;letter-
 <p class="status">Kommer snart</p>
 <h1>Värdera bättre.<br>Spela smartare.</h1>
 <p class="lead">Analysera lopp, sätt dina egna odds och se var spelvärdet finns. Tävla mot andra på topplistan och bevisa att du ser vad marknaden missar.</p>
-<a class="btn btn-primary" href="#sa-fungerar-det">Se hur det fungerar</a>
+<div class="cta"><a class="btn btn-primary" href="#anmalan">Meddela mig när det öppnar</a><a class="btn btn-ghost" href="#sa-fungerar-det">Se hur det fungerar</a></div>
 </div>
 </header>
 
@@ -163,6 +166,44 @@ h2{margin:0;font-weight:800;font-size:clamp(24px,3.4vw,32px);line-height:1.2;let
 </section>
 
 <style>
+.signup{background:var(--accent);color:var(--ink);padding:clamp(56px,8vw,96px) 0}
+.signup .inner{max-width:680px;text-align:center}
+.signup h2{font-size:clamp(26px,3.6vw,36px)}
+.signup .intro{margin:14px auto 0;max-width:46ch;font-size:16px;color:rgba(20,33,61,.82)}
+.signup form{margin:32px auto 0;max-width:520px;text-align:left}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.row input{flex:1 1 240px;min-height:52px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:500 16px Montserrat,sans-serif}
+.row input:focus{outline:3px solid #fff;outline-offset:0}
+.row button{flex:0 0 auto;min-height:52px;padding:0 24px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:700 15px Montserrat,sans-serif;cursor:pointer}
+.row button:hover{background:#22325a}
+.row button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:480px){.row button{flex:1 1 100%}}
+.privacy{margin:20px 0 0;font-size:13px;line-height:1.6;color:rgba(20,33,61,.8)}
+.msg{margin:16px 0 0;font-weight:600;font-size:15px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.row button[disabled]{opacity:.7;cursor:progress}
+.msg:empty{display:none}
+</style>
+<section class="signup" id="anmalan" aria-labelledby="signup-title">
+<div class="inner">
+<h2 id="signup-title">Vill du veta när Travrek öppnar?</h2>
+<p class="intro">Lämna din e-postadress så hör vi av oss när det är dags.</p>
+<form id="signup-form" action="https://88add6ef.sibforms.com/serve/MUIFAOrGl08Pq_62b0XP0RIzzAbAnv3GQW-AWqpD_71rGW2XCJSENKO99-Tq1qmnV8bfMMK-vC7uauiB7u9dmh7Vk9UKHa1vKMtaTf7btfXB1gzZFoScABW0TqOXBVM4QvNUk8PnntZJhRwa2Tfmedf_ZDPKoy3wTUksZuQYUv3EZ0hM-pv74EfcthuK1rCibycCK3Lv3kVyyGn4aw==" method="post" novalidate>
+<div class="row">
+<label for="EMAIL">E-postadress</label>
+<input id="EMAIL" name="EMAIL" type="email" autocomplete="email" inputmode="email" placeholder="din@epost.se" required>
+<button type="submit">Meddela mig</button>
+</div>
+<input class="hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="locale" value="en">
+<p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
+<p class="privacy">Vi använder din e-postadress bara för att berätta om Travrek inför och vid lanseringen. Du får ett mejl där du bekräftar anmälan, och du kan avregistrera dig när som helst. Personuppgiftsansvarig är IT entreprenörerna Sverige AB. Frågor om dina uppgifter: <a href="mailto:emil.palmqvist@it-e.se">emil.palmqvist@it-e.se</a>.</p>
+</form>
+</div>
+</section>
+
+<style>
 footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 24px 24px;font-size:14px}
 .foot{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
 .foot-top{display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -189,6 +230,23 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 24px 24px;
 </div>
 </div>
 </footer>
+<script>{
+const f=document.getElementById('signup-form'),m=document.getElementById('signup-msg');
+if(f&&m){f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const email=f.elements.EMAIL,btn=f.querySelector('button[type=submit]');
+  email.value=email.value.trim();
+  if(!email.value){m.textContent='Skriv din e-postadress.';email.focus();return;}
+  if(!email.checkValidity()){m.textContent='E-postadressen ser inte rätt ut. Kontrollera den och försök igen.';email.focus();return;}
+  btn.disabled=true;m.textContent='Skickar …';
+  // Brevo svarar utan CORS-huvuden, så svaret går inte att läsa. Anropet når ändå fram;
+  // bara ett nätverksfel räknas som misslyckat.
+  fetch(f.action,{method:'POST',mode:'no-cors',body:new FormData(f)})
+    .then(()=>{m.textContent='Tack! Kolla din inkorg och klicka på länken i mejlet för att bekräfta din anmälan.';f.reset();})
+    .catch(()=>{m.textContent='Det gick inte att spara anmälan just nu. Försök igen om en stund.';})
+    .finally(()=>{btn.disabled=false;});
+});}
+}</script>
 <script>{const y=document.getElementById('year');if(y)y.textContent=String(new Date().getFullYear());}</script>
 </body>
 </html>
