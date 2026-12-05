@@ -42,6 +42,9 @@ h1{margin:0;font-weight:800;font-size:clamp(44px,9vw,72px);line-height:1;letter-
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}
 .btn-primary{background:var(--accent);color:var(--ink)}
 .btn-primary:hover{background:#fdb33f;transform:translateY(-2px)}
+.btn-ghost{color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.06)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
 </style>
 <nav class="nav" aria-label="Travrek"><a class="logo" href="/" aria-label="Travrek, till startsidan">travrek<span>.</span></a></nav>
 <header class="hero">
@@ -52,7 +55,7 @@ h1{margin:0;font-weight:800;font-size:clamp(44px,9vw,72px);line-height:1;letter-
 <p class="status">Kommer snart</p>
 <h1>Värdera bättre.<br>Spela smartare.</h1>
 <p class="lead">Analysera lopp, sätt dina egna odds och se var spelvärdet finns. Tävla mot andra på topplistan och bevisa att du ser vad marknaden missar.</p>
-<a class="btn btn-primary" href="#sa-fungerar-det">Se hur det fungerar</a>
+<div class="cta"><a class="btn btn-primary" href="#anmalan">Meddela mig när det öppnar</a><a class="btn btn-ghost" href="#sa-fungerar-det">Se hur det fungerar</a></div>
 </div>
 </header>
 
@@ -163,6 +166,46 @@ h2{margin:0;font-weight:800;font-size:clamp(24px,3.4vw,32px);line-height:1.2;let
 </section>
 
 <style>
+.signup{background:var(--accent);color:var(--ink);padding:clamp(56px,8vw,96px) 0}
+.signup .inner{max-width:680px;text-align:center}
+.signup h2{font-size:clamp(26px,3.6vw,36px)}
+.signup .intro{margin:14px auto 0;max-width:46ch;font-size:16px;color:rgba(20,33,61,.82)}
+.signup form{margin:32px auto 0;max-width:520px;text-align:left}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.row input{flex:1 1 240px;min-height:52px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:500 16px Montserrat,sans-serif}
+.row input:focus{outline:3px solid #fff;outline-offset:0}
+.row button{flex:0 0 auto;min-height:52px;padding:0 24px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:700 15px Montserrat,sans-serif;cursor:pointer}
+.row button:hover{background:#22325a}
+.row button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.checks{margin:18px 0 0;display:grid;gap:10px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
+.check input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink)}
+.privacy{margin:20px 0 0;font-size:13px;line-height:1.6;color:rgba(20,33,61,.8)}
+.msg{margin:16px 0 0;font-weight:600;font-size:15px}
+.msg:empty{display:none}
+</style>
+<section class="signup" id="anmalan" aria-labelledby="signup-title">
+<div class="inner">
+<h2 id="signup-title">Vill du veta när Travrek öppnar?</h2>
+<p class="intro">Lämna din e-postadress så hör vi av oss när det är dags. Vill du hjälpa till att forma Travrek kan du också testa innan lansering.</p>
+<form id="signup-form" action="" method="post" novalidate>
+<div class="row">
+<label for="email">E-postadress</label>
+<input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="din@epost.se" required>
+<button type="submit">Meddela mig</button>
+</div>
+<div class="checks">
+<label class="check"><input type="checkbox" name="beta" value="ja"><span>Jag vill testa Travrek innan lansering</span></label>
+<label class="check"><input type="checkbox" name="adult" value="ja" required><span>Jag är 18 år eller äldre</span></label>
+</div>
+<p class="msg" id="signup-msg" role="status" aria-live="polite"></p>
+<p class="privacy">Vi använder din e-postadress bara för att berätta när Travrek öppnar och, om du kryssat i det, för att bjuda in dig att testa. Du får ett mejl där du bekräftar anmälan, och du kan avregistrera dig när som helst. Personuppgiftsansvarig är IT entreprenörerna Sverige AB. Frågor om dina uppgifter: <a href="mailto:[E-POST FÖR PERSONUPPGIFTER]">[E-POST FÖR PERSONUPPGIFTER]</a>.</p>
+</form>
+</div>
+</section>
+
+<style>
 footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 24px 24px;font-size:14px}
 .foot{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
 .foot-top{display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -189,6 +232,15 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:48px 24px 24px;
 </div>
 </div>
 </footer>
+<script>{
+const f=document.getElementById('signup-form'),m=document.getElementById('signup-msg');
+if(f&&m){f.addEventListener('submit',e=>{
+  const email=f.elements.email,adult=f.elements.adult;
+  if(!email.value||!email.checkValidity()){e.preventDefault();m.textContent='Skriv en giltig e-postadress.';email.focus();return;}
+  if(!adult.checked){e.preventDefault();m.textContent='Du behöver vara 18 år eller äldre för att anmäla dig.';adult.focus();return;}
+  if(!f.getAttribute('action')){e.preventDefault();m.textContent='Anmälan är inte öppen än. Prova igen om några dagar.';}
+});}
+}</script>
 <script>{const y=document.getElementById('year');if(y)y.textContent=String(new Date().getFullYear());}</script>
 </body>
 </html>
